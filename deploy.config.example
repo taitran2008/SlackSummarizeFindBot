@@ -1,0 +1,17 @@
+# Copy this file to deploy.config and fill in your SSH details.
+# `deploy.config` is gitignored; `deploy.config.example` is safe to commit.
+
+# ---- Option A (recommended): use an SSH alias from ~/.ssh/config -----------
+# If `ssh Contabo` already works on your laptop, just put the alias here
+# and leave the rest commented out. user/port/key all come from ~/.ssh/config.
+SSH_TARGET="Contabo"
+
+# Where to put files on the remote host
+REMOTE_DIR="/root/SlackBot"
+
+# ---- Option B: explicit host/user/port (use if you don't have an alias) ----
+# Leave SSH_TARGET commented out above and uncomment these instead.
+# SSH_HOST="vmiXXXXX.contaboserver.net"
+# SSH_USER="root"
+# SSH_PORT="22"
+# SSH_KEY="$HOME/.ssh/contabo_id_ed25519"

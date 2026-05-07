@@ -1,0 +1,20 @@
+# Keep secrets and local state out of the image
+.env
+.env.*
+!.env.example
+data/
+
+# Python build artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# VCS / IDE / OS junk
+.git/
+.gitignore
+.idea/
+.vscode/
+.DS_Store
+*.log

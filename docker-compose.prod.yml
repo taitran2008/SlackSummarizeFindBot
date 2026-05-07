@@ -1,0 +1,27 @@
+# Production / server-side compose file.
+#
+# Used by deploy.sh — does NOT have `build:`, so the server uses the image
+# loaded from the tarball instead of trying to rebuild from source it
+# doesn't have. The server only needs this file, .env, and the loaded
+# image; no Python source code on the host.
+
+services:
+  bot:
+    image: slack-summary-bot:latest
+    container_name: slack-summary-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      RAG_DATA_DIR: /data/chroma
+    volumes:
+      - ./data:/data
+
+  ingest:
+    profiles: ["tools"]
+    image: slack-summary-bot:latest
+    env_file: .env
+    environment:
+      RAG_DATA_DIR: /data/chroma
+    volumes:
+      - ./data:/data
+    entrypoint: ["python", "-u", "ingest.py"]

@@ -1,0 +1,70 @@
+# ---- Secrets and machine-specific config ----------------------------------
+# NEVER commit any of these — they contain real tokens and personal infra.
+.env
+.env.*
+!.env.example
+deploy.config
+*.pem
+*.key
+*_id_rsa
+*_id_ed25519
+*.kdbx
+
+# ---- Local runtime data ---------------------------------------------------
+# The Chroma vector index and any cached state. Can be huge and contains
+# real Slack message content — never push.
+data/
+chroma/
+*.sqlite
+*.sqlite3
+*.db
+
+# ---- Build artifacts ------------------------------------------------------
+*.tar
+*.tar.gz
+*.zip
+build/
+dist/
+*.egg-info/
+*.egg
+
+# ---- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# ---- IDE / editors --------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# ---- OS junk --------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ---- Logs -----------------------------------------------------------------
+*.log
+logs/

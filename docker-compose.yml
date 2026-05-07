@@ -1,0 +1,35 @@
+# Run with:
+#   docker compose up -d --build         # start the bot in the background
+#   docker compose logs -f               # tail logs
+#   docker compose run --rm ingest --days 90   # one-shot backfill
+#
+# The Chroma index lives in ./data on the host (mounted into /data inside
+# the container) so it survives image rebuilds and container restarts.
+
+services:
+  bot:
+    build: .
+    image: slack-summary-bot:latest
+    container_name: slack-summary-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      RAG_DATA_DIR: /data/chroma
+    volumes:
+      - ./data:/data
+
+  # One-shot ingest task. `profiles: ["tools"]` keeps it out of the default
+  # `docker compose up`. Trigger explicitly:
+  #   docker compose run --rm ingest --days 90
+  #   docker compose run --rm ingest --channel C0123
+  #   docker compose run --rm ingest --stats
+  ingest:
+    profiles: ["tools"]
+    build: .
+    image: slack-summary-bot:latest
+    env_file: .env
+    environment:
+      RAG_DATA_DIR: /data/chroma
+    volumes:
+      - ./data:/data
+    entrypoint: ["python", "-u", "ingest.py"]

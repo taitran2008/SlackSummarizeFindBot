@@ -1,0 +1,48 @@
+display_information:
+  name: SummaryBot
+  description: Tóm tắt các cuộc trò chuyện Slack và gửi kết quả qua tin nhắn riêng.
+  background_color: "#2c2d30"
+features:
+  app_home:
+    # Show the Messages tab in the bot's profile and ALLOW the user to send
+    # messages/slash-commands from it. Without messages_tab_read_only_enabled=false
+    # the DM input shows "Sending messages to this app has been turned off".
+    home_tab_enabled: false
+    messages_tab_enabled: true
+    messages_tab_read_only_enabled: false
+  bot_user:
+    display_name: SummaryBot
+    always_online: true
+  slash_commands:
+    - command: /summarize
+      description: Tóm tắt kênh theo số ngày, hoặc theo chủ đề trong chỉ mục
+      usage_hint: "[số ngày | từ khóa chủ đề]"
+      should_escape: false
+    - command: /find
+      description: Tìm kiếm ngữ nghĩa trong lịch sử Slack đã được chỉ mục
+      usage_hint: "<từ khóa cần tìm>"
+      should_escape: false
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read
+      - channels:history
+      - groups:history
+      - im:history
+      - mpim:history
+      - chat:write
+      - commands
+      - im:write
+      - users:read
+settings:
+  event_subscriptions:
+    bot_events:
+      - app_mention
+      - message.channels
+      - message.groups
+      - message.im
+  interactivity:
+    is_enabled: true
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false
